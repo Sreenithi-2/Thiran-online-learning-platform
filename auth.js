@@ -92,13 +92,16 @@ function initLoginForm() {
 
                 // Format safe user for dashboard
                 const resolvedName = data.user.full_name || data.user.name || 'Student';
+                const resolvedId = data.user.id || data.user._id || '';
+                const resolvedRole = (data.user.role || 'student').toLowerCase();
                 const loggedInUser = {
-                    id: data.user.id,
+                    id: resolvedId,
+                    _id: resolvedId,
                     name: resolvedName,
                     full_name: resolvedName,
                     email: data.user.email,
                     phone: data.user.phone || '',
-                    role: 'Student',
+                    role: resolvedRole,
                     avatar: data.user.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(resolvedName)}&background=087E8B&color=fff&size=150`,
                     joinedDate: new Date(data.user.created_at || Date.now()).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
                     bio: 'Enthusiastic student on THIRAN (திறன்). Learning new skills to build the future!',
@@ -285,13 +288,16 @@ function initRegisterForm() {
                 } catch (_) {}
 
                 const resolvedName = data.user.full_name || data.user.name || nameInput.value.trim() || 'Student';
+                const resolvedId = data.user.id || data.user._id || '';
+                const resolvedRole = (data.user.role || 'student').toLowerCase();
                 const registeredUser = {
-                    id: data.user.id,
+                    id: resolvedId,
+                    _id: resolvedId,
                     name: resolvedName,
                     full_name: resolvedName,
                     email: data.user.email,
                     phone: data.user.phone || '',
-                    role: 'Student',
+                    role: resolvedRole,
                     avatar: data.user.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(resolvedName)}&background=087E8B&color=fff&size=150`,
                     joinedDate: new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
                     bio: 'Enthusiastic student on THIRAN (திறன்). Learning new skills to build the future!',
