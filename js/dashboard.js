@@ -585,7 +585,7 @@ function initCommunityBlogs(currentUser) {
     if (blogForm) {
         blogForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            const token = typeof getAuthToken === 'function' ? getAuthToken() : null;
+            const token = (typeof getAuthToken === 'function' ? getAuthToken() : null) || localStorage.getItem('thiran_auth_token');
             if (!token) {
                 showToast('Please log in again to publish blogs.', 'warning');
                 return;
@@ -675,6 +675,23 @@ function initCommunityBlogs(currentUser) {
         }
     }
 
+    // Helper: Safely decode JWT token payload without external libraries
+    function getDecodedJwtToken() {
+        const token = (typeof getAuthToken === 'function' ? getAuthToken() : null) || localStorage.getItem('thiran_auth_token');
+        if (!token) return null;
+        try {
+            const parts = token.split('.');
+            if (parts.length === 3) {
+                const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+                const jsonPayload = decodeURIComponent(atob(base64).split('').map(c => {
+                    return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+                }).join(''));
+                return JSON.parse(jsonPayload);
+            }
+        } catch (_) {}
+        return null;
+    }
+
     // Helper: Render array of blogs as cards
     function renderBlogCards(blogs, currentSearch = '', currentCategory = 'All') {
         if (!blogs || blogs.length === 0) {
@@ -709,15 +726,68 @@ function initCommunityBlogs(currentUser) {
             return;
         }
 
-        const currentUserId = (currentUser && (currentUser.id || currentUser._id)) ? (currentUser.id || currentUser._id).toString() : '';
-        const currentUserRole = (currentUser && currentUser.role ? currentUser.role : '').toLowerCase();
+        const activeUser = (typeof getCurrentUser === 'function' ? getCurrentUser() : null) || currentUser || {};
+        const decodedToken = getDecodedJwtToken() || {};
+
+        // Collect all possible identifier representations for the current user
+        const currentUserId = (
+            decodedToken.id ||
+            decodedToken._id ||
+            decodedToken.userId ||
+            activeUser.id ||
+            activeUser._id ||
+            ''
+        ).toString().trim();
+
+        const currentUserEmail = (
+            decodedToken.email ||
+            activeUser.email ||
+            ''
+        ).toString().trim().toLowerCase();
+
+        const currentUserRole = (
+            decodedToken.role ||
+            activeUser.role ||
+            'student'
+        ).toString().trim().toLowerCase();
 
         listContainer.innerHTML = blogs.map(blog => {
             const blogId = blog.id || blog._id;
             const authorName = blog.author_name || (blog.author && blog.author.name) || 'Anonymous';
             const authorRole = blog.author_role || (blog.author && blog.author.role) || 'Student';
-            const authorId = (blog.author_id || blog.author || blog.user_id || '').toString();
-            const isOwner = currentUserId && (currentUserId === authorId || currentUserRole === 'admin');
+
+            // Extract author ID reliably from object, string, or number
+            let authorId = '';
+            if (blog.author_id !== undefined && blog.author_id !== null) {
+                authorId = typeof blog.author_id === 'object'
+                    ? (blog.author_id._id || blog.author_id.id || '').toString()
+                    : blog.author_id.toString();
+            } else if (blog.author !== undefined && blog.author !== null) {
+                authorId = typeof blog.author === 'object'
+                    ? (blog.author._id || blog.author.id || '').toString()
+                    : blog.author.toString();
+            } else if (blog.user_id !== undefined && blog.user_id !== null) {
+                authorId = typeof blog.user_id === 'object'
+                    ? (blog.user_id._id || blog.user_id.id || '').toString()
+                    : blog.user_id.toString();
+            }
+            authorId = authorId.trim();
+
+            // Extract author email safely
+            let authorEmail = '';
+            if (blog.author_email) {
+                authorEmail = blog.author_email.toString().trim().toLowerCase();
+            } else if (blog.author && typeof blog.author === 'object' && blog.author.email) {
+                authorEmail = blog.author.email.toString().trim().toLowerCase();
+            } else if (blog.user && typeof blog.user === 'object' && blog.user.email) {
+                authorEmail = blog.user.email.toString().trim().toLowerCase();
+            }
+
+            // Determine author / admin ownership
+            const isIdMatch = Boolean(currentUserId && authorId && (currentUserId.toLowerCase() === authorId.toLowerCase()));
+            const isEmailMatch = Boolean(currentUserEmail && authorEmail && (currentUserEmail === authorEmail));
+            const isAdmin = currentUserRole === 'admin';
+            const isOwner = Boolean(isIdMatch || isEmailMatch || isAdmin);
             const createdDate = new Date(blog.createdAt || blog.created_at || Date.now()).toLocaleDateString('en-US', {
                 month: 'short',
                 day: 'numeric',
@@ -841,7 +911,7 @@ function initCommunityBlogs(currentUser) {
             return;
         }
 
-        const token = typeof getAuthToken === 'function' ? getAuthToken() : null;
+        const token = (typeof getAuthToken === 'function' ? getAuthToken() : null) || localStorage.getItem('thiran_auth_token');
         if (!token) {
             showToast('Authentication token required to delete.', 'warning');
             return;
