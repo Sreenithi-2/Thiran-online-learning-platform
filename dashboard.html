@@ -66,7 +66,7 @@
                 <div class="sidebar-user-card">
                     <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=250&q=80" alt="Student Avatar" class="sidebar-avatar" id="sidebarUserAvatar">
                     <div class="sidebar-user-meta">
-                        <div class="sidebar-user-name" id="sidebarUserName">Karthik Raja</div>
+                        <div class="sidebar-user-name" id="sidebarUserName">Student</div>
                         <div class="sidebar-user-role"><i class="fas fa-user-graduate"></i> Enrolled Student</div>
                     </div>
                 </div>
@@ -87,6 +87,9 @@
                     </a>
                     <a href="profile.html#settings" class="sidebar-nav-item">
                         <i class="fas fa-cog"></i> Settings
+                    </a>
+                    <a href="#communityBlogsSection" class="sidebar-nav-item" id="sidebarBlogsLink">
+                        <i class="fas fa-feather-alt"></i> Community Blogs
                     </a>
                 </nav>
             </div>
@@ -112,7 +115,7 @@
                     <span class="welcome-tamil-badge">
                         திறன் மூலம் உன் எதிர்காலத்தை உருவாக்கு
                     </span>
-                    <h1 class="welcome-title" id="dashboardGreeting">Good morning, Karthik! 👋</h1>
+                    <h1 class="welcome-title" id="dashboardGreeting">Welcome! 👋</h1>
                     <p class="welcome-subtitle" id="dashboardSubtitle">
                         Track your courses, finish your daily target, and unlock your potential with THIRAN.
                     </p>
@@ -240,7 +243,120 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Community Blogs & Knowledge Section (MongoDB Atlas Powered) -->
+            <section class="dashboard-panel-card" id="communityBlogsSection" style="margin-top: 2rem;">
+                <div class="panel-card-header" style="flex-wrap: wrap; gap: 1rem; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1.25rem;">
+                    <div>
+                        <h3 class="panel-card-title" style="display: flex; align-items: center; gap: 0.5rem; font-size: 1.2rem;">
+                            <i class="fas fa-feather-alt" style="color: var(--primary-teal);"></i>
+                            Community Blogs & Articles
+                            <span style="font-size: 0.72rem; background: rgba(8, 126, 139, 0.1); color: var(--primary-teal); padding: 0.2rem 0.55rem; border-radius: 99px; font-weight: 600;">MongoDB Atlas</span>
+                        </h3>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                            Real-time student & mentor knowledge sharing, discussions, and technical articles.
+                        </p>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; flex: 1; justify-content: flex-end;">
+                        <!-- Blog Search Input (Module 04) -->
+                        <div style="position: relative; min-width: 200px; flex: 1; max-width: 320px;">
+                            <i class="fas fa-search" style="position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: var(--text-secondary); font-size: 0.85rem;"></i>
+                            <input type="text" id="blogSearchInput" placeholder="Search blogs by title..." style="width: 100%; padding: 0.5rem 0.85rem 0.5rem 2.1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-main); font-size: 0.85rem;">
+                        </div>
+                        <!-- Blog Category Filter (Module 04) -->
+                        <select id="blogCategoryFilter" style="padding: 0.5rem 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-main); font-size: 0.85rem;">
+                            <option value="All">All Categories</option>
+                            <option value="General">General</option>
+                            <option value="Web Development">Web Development</option>
+                            <option value="Database">Database & Cloud</option>
+                            <option value="Artificial Intelligence">Artificial Intelligence</option>
+                            <option value="Career Tips">Career & Engineering</option>
+                        </select>
+                        <button class="btn btn-primary btn-sm" id="btnOpenCreateBlogModal" style="display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap;">
+                            <i class="fas fa-pen"></i> Write Post
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Blogs Loading State -->
+                <div id="blogsLoadingSpinner" style="text-align: center; padding: 2rem; color: var(--text-secondary); display: none;">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 1.5rem; color: var(--primary-teal);"></i>
+                    <p style="margin-top: 0.5rem; font-size: 0.88rem;">Connecting to MongoDB Atlas & loading articles...</p>
+                </div>
+
+                <!-- Blogs List Container (Injected by js/dashboard.js) -->
+                <div id="blogsListContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.25rem;">
+                    <!-- Injected dynamically from MongoDB -->
+                </div>
+            </section>
         </main>
+    </div>
+
+    <!-- Create / Edit Blog Modal -->
+    <div id="blogModal" class="thiran-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 1050; align-items: center; justify-content: center; padding: 1rem;">
+        <div class="thiran-modal-dialog" style="background: var(--card-bg); border-radius: var(--radius-lg); width: 100%; max-width: 580px; box-shadow: var(--shadow-xl); overflow: hidden; border: 1px solid var(--border-color);">
+            <div style="padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                <h4 id="blogModalTitle" style="font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-pen-fancy" style="color: var(--primary-teal);"></i>
+                    <span>Create New Blog Post</span>
+                </h4>
+                <button type="button" id="btnCloseBlogModal" style="background: none; border: none; font-size: 1.25rem; color: var(--text-secondary); cursor: pointer;">&times;</button>
+            </div>
+            <form id="blogPostForm" style="padding: 1.5rem;">
+                <input type="hidden" id="blogEditId" value="">
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-main); margin-bottom: 0.35rem;">Article Title *</label>
+                    <input type="text" id="blogInputTitle" required placeholder="e.g., Mastering MongoDB Atlas Aggregation Pipelines" style="width: 100%; padding: 0.65rem 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--surface-hover); color: var(--text-main); font-size: 0.9rem;">
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-main); margin-bottom: 0.35rem;">Category</label>
+                    <select id="blogInputCategory" style="width: 100%; padding: 0.65rem 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--surface-hover); color: var(--text-main); font-size: 0.9rem;">
+                        <option value="General">General</option>
+                        <option value="Web Development">Web Development</option>
+                        <option value="Database">Database & Cloud</option>
+                        <option value="Artificial Intelligence">Artificial Intelligence</option>
+                        <option value="Career Tips">Career & Engineering</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: 1.25rem;">
+                    <label style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-main); margin-bottom: 0.35rem;">Article Content *</label>
+                    <textarea id="blogInputContent" required rows="6" placeholder="Write your knowledge, tutorial, or study notes here..." style="width: 100%; padding: 0.75rem 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--surface-hover); color: var(--text-main); font-size: 0.9rem; font-family: inherit; resize: vertical;"></textarea>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btnCancelBlogModal" style="background: var(--surface-hover); color: var(--text-main); border: 1px solid var(--border-color);">Cancel</button>
+                    <button type="submit" class="btn btn-primary btn-sm" id="btnSubmitBlogPost">
+                        <i class="fas fa-paper-plane"></i> Publish to MongoDB
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Blog Details Modal -->
+    <div id="blogDetailModal" class="thiran-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 1050; align-items: center; justify-content: center; padding: 1rem;">
+        <div class="thiran-modal-dialog" style="background: var(--card-bg); border-radius: var(--radius-lg); width: 100%; max-width: 680px; max-height: 85vh; display: flex; flex-direction: column; box-shadow: var(--shadow-xl); overflow: hidden; border: 1px solid var(--border-color);">
+            <div style="padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span id="detailBlogCategory" style="font-size: 0.75rem; background: rgba(8, 126, 139, 0.1); color: var(--primary-teal); padding: 0.2rem 0.6rem; border-radius: 99px; font-weight: 600;">General</span>
+                    <span style="font-size: 0.75rem; color: var(--text-secondary);" id="detailBlogDate"></span>
+                </div>
+                <button type="button" id="btnCloseBlogDetailModal" style="background: none; border: none; font-size: 1.25rem; color: var(--text-secondary); cursor: pointer;">&times;</button>
+            </div>
+            <div style="padding: 1.5rem; overflow-y: auto; flex: 1;">
+                <h2 id="detailBlogTitle" style="font-size: 1.4rem; font-weight: 700; color: var(--text-main); margin-bottom: 1rem; line-height: 1.3;"></h2>
+                <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color);">
+                    <img id="detailBlogAuthorAvatar" src="" alt="Author" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover;">
+                    <div>
+                        <div id="detailBlogAuthorName" style="font-size: 0.92rem; font-weight: 600; color: var(--text-main);"></div>
+                        <div id="detailBlogAuthorRole" style="font-size: 0.78rem; color: var(--text-secondary);"></div>
+                    </div>
+                </div>
+                <div id="detailBlogContent" style="font-size: 0.95rem; line-height: 1.7; color: var(--text-main); white-space: pre-wrap;"></div>
+            </div>
+            <div style="padding: 1rem 1.5rem; border-top: 1px solid var(--border-color); display: flex; justify-content: flex-end;">
+                <button type="button" class="btn btn-secondary btn-sm" id="btnCloseBlogDetailBottom">Close</button>
+            </div>
+        </div>
     </div>
 
     <!-- Scripts -->
