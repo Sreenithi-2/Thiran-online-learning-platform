@@ -27,6 +27,28 @@ THIRAN is an online learning platform designed to help students discover courses
 - Ownership-based authorization
 - Protected API routes
 
+## 🎨 Brand Identity
+
+- Platform Name: THIRAN
+- Tamil Name: திறன்
+- Tagline: Learn. Grow. Shine.
+- Primary Teal: `#087E8B`
+- Secondary Teal: `#14B8A6`
+- Light Mint: `#E9F7F5`
+- Background: `#F5FAF9`
+- Typography: Poppins and Inter
+
+## 🚀 Application Pages
+
+1. `index.html` – Landing page
+2. `login.html` – Student login
+3. `register.html` – Student registration
+4. `courses.html` – Course catalog
+5. `course-details.html` – Course details and syllabus
+6. `dashboard.html` – Student analytics dashboard
+7. `my-learning.html` – Interactive classroom
+8. `profile.html` – Student profile and settings
+
 ## 💻 Technology Stack
 
 | Layer | Technologies |
@@ -38,7 +60,6 @@ THIRAN is an online learning platform designed to help students discover courses
 | ODM | Mongoose |
 | Authentication | JWT |
 | Password Security | bcryptjs |
-| API Testing | Node.js test scripts |
 
 ## 📁 Project Structure
 
@@ -50,10 +71,8 @@ THIRAN/
 │   ├── middleware/
 │   ├── models/
 │   ├── routes/
-│   ├── database.sql
 │   ├── package.json
-│   ├── server.js
-│   └── README.md
+│   └── server.js
 ├── css/
 ├── js/
 ├── index.html
@@ -69,38 +88,20 @@ THIRAN/
 
 ## 🚀 Getting Started
 
-### 1. Clone the frontend repository
+### Frontend
+Open the project folder using VS Code or Antigravity and launch `index.html` using Live Server.
 
-```bash
-git clone https://github.com/Sreenithi-2/Sreenidhi_629.git
-```
-
-### 2. Open the project
-
-Open the THIRAN folder in Antigravity or Visual Studio Code.
-
-### 3. Start the frontend
-
-Use the Live Server extension to open `index.html`.
-
-### 4. Configure the backend
-
-Open the backend directory:
+### Backend
 
 ```bash
 cd backend
 npm install
-```
-
-Configure your environment variables in `backend/.env` using the provided `.env.example`.
-
-### 5. Start the backend
-
-```bash
 npm run dev
 ```
 
-Backend server: `http://localhost:5000`
+Backend local URL: `http://localhost:5000`
+
+Configure environment variables using `.env.example`. Never commit your `.env` file.
 
 ## 🔐 Security Features
 
@@ -113,7 +114,7 @@ Backend server: `http://localhost:5000`
 
 ## 🧪 Testing
 
-The project includes automated tests for:
+The project includes tests for:
 - User registration and login
 - JWT authentication
 - MongoDB connectivity
@@ -121,18 +122,10 @@ The project includes automated tests for:
 - Blog ownership authorization
 - Security validation
 
-## 🎨 Brand Identity
-
-- **Platform:** THIRAN (திறன்)
-- **Tagline:** Learn. Grow. Shine.
-- **Primary Teal:** `#087E8B`
-- **Secondary Teal:** `#14B8A6`
-- **Typography:** Poppins and Inter
-
 ## 🔗 GitHub Repositories
 
-- **Frontend:** https://github.com/Sreenithi-2/Sreenidhi_629
-- **Backend:** https://github.com/Sreenithi-2/THIRAN-BACKEND
+- Frontend: https://github.com/Sreenithi-2/Thiran-online-learning-platform
+- Backend: https://github.com/Sreenithi-2/THIRAN-BACKEND
 
 ---
 
