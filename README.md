@@ -127,6 +127,9 @@ The project includes tests for:
 - Frontend: https://github.com/Sreenithi-2/Thiran-online-learning-platform
 - Backend: https://github.com/Sreenithi-2/THIRAN-BACKEND
 
+## 🌐 Live Demo
+
+**Live Website:** https://thiran-chi.vercel.app
 ---
 
 **THIRAN – Learn. Grow. Shine.**
